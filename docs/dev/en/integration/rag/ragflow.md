@@ -46,6 +46,8 @@ List<Document> hits = knowledge.retrieve(
 ).block();
 ```
 
+Here, `limit(5)` returns at most five documents in RAGFlow's response order. The limit applies after conversion, so chunks with blank content do not count toward it.
+
 ## How it works
 
 The plugin calls RAGFlow's `POST /api/v1/datasets/{dataset_id}/retrieve-chunks`:

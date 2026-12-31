@@ -134,6 +134,29 @@ class RAGFlowKnowledgeTest {
     }
 
     @Test
+    void testRetrieveLimitsConvertedDocumentsInResponseOrder() {
+        mockWebServer.enqueue(
+                new MockResponse()
+                        .setHeader("Content-Type", "application/json")
+                        .setBody(
+                                """
+                                {"code": 0, "data": {"chunks": [
+                                    {"id": "blank", "content": " "},
+                                    {"id": "first", "content": "First", "similarity": 0.8},
+                                    {"id": "second", "content": "Second", "similarity": 0.9}
+                                ]}}
+                                """));
+        RAGFlowKnowledge knowledge = RAGFlowKnowledge.builder().config(createConfig()).build();
+        RetrieveConfig config = RetrieveConfig.builder().limit(1).build();
+
+        List<Document> documents = knowledge.retrieve("query", config).block();
+
+        assertNotNull(documents);
+        assertEquals(1, documents.size());
+        assertEquals("first", documents.get(0).getMetadata().getChunkId());
+    }
+
+    @Test
     void testRetrieveWithEmptyQuery() {
         RAGFlowKnowledge knowledge = RAGFlowKnowledge.builder().config(createConfig()).build();
 

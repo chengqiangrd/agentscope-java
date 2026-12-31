@@ -46,6 +46,8 @@ List<Document> hits = knowledge.retrieve(
 ).block();
 ```
 
+这里的 `limit(5)` 表示按 RAGFlow 的返回顺序最多取 5 篇文档。数量限制在转换后生效，内容为空白的分块不占名额。
+
 ## 工作机制
 
 底层调用 RAGFlow 的 `POST /api/v1/datasets/{dataset_id}/retrieve-chunks` 接口：

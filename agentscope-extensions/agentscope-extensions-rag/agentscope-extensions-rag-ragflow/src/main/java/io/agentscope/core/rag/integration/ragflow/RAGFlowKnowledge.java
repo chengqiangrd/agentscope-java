@@ -147,6 +147,10 @@ public class RAGFlowKnowledge implements Knowledge {
                             List<Document> documents =
                                     RAGFlowDocumentConverter.convertToDocuments(
                                             response.getData().getChunks());
+                            if (config != null && documents.size() > config.getLimit()) {
+                                documents =
+                                        new ArrayList<>(documents.subList(0, config.getLimit()));
+                            }
 
                             logger.debug(
                                     "RAGFlow retrieved {} documents for query: {}",
