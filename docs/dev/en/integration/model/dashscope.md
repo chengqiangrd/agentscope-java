@@ -47,6 +47,8 @@ DashScopeChatModel model = DashScopeChatModel.builder()
     .build();
 ```
 
+For local audio and video files, pass the original filesystem path to `URLSource`. The DashScope formatter escapes spaces and reserved characters such as `#` and `%` when building the `file://` URL. If you supply a `file://` URL directly, it must already be encoded.
+
 ## Spring Boot
 
 Spring Boot applications can use the DashScope starter:

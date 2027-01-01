@@ -179,7 +179,7 @@ public class MediaUtils {
         if (!Files.exists(absolutePath)) {
             throw new IOException("File does not exist: " + path);
         }
-        return "file://" + absolutePath;
+        return absolutePath.toUri().toASCIIString();
     }
 
     /**

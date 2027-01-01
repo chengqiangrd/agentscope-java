@@ -47,6 +47,8 @@ DashScopeChatModel model = DashScopeChatModel.builder()
     .build();
 ```
 
+使用本地音频或视频时，可将原始文件路径传给 `URLSource`。DashScope 格式化器在生成 `file://` 地址时会对空格、`#`、`%` 等字符进行转义。如果直接传入 `file://` 地址，请先确保地址已正确编码。
+
 ## Spring Boot
 
 Spring Boot 应用可以使用 DashScope starter：

@@ -15,6 +15,7 @@
  */
 package io.agentscope.core.formatter;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -22,8 +23,10 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Base64;
@@ -136,6 +139,23 @@ class MediaUtilsTest {
         assertNotNull(fileUrl);
         assertTrue(fileUrl.startsWith("file://"));
         assertTrue(fileUrl.contains("test.png"));
+    }
+
+    @Test
+    @DisplayName(
+            "Local media paths round-trip through file URLs without losing reserved characters")
+    void testLocalMediaUrlRoundTrip() throws IOException {
+        byte[] bytes = {1, 2, 3};
+        Path file = Files.write(tempDir.resolve("样例 + #50%.mp4"), bytes);
+
+        String url = MediaUtils.urlToProtocolUrl(file.toString());
+
+        assertEquals(file.toFile(), new File(URI.create(url)));
+        assertEquals("mp4", MediaUtils.getExtension(url));
+        assertEquals(url, MediaUtils.urlToProtocolUrl(url));
+        try (InputStream input = MediaUtils.urlToInputStream(url)) {
+            assertArrayEquals(bytes, input.readAllBytes());
+        }
     }
 
     @Test
